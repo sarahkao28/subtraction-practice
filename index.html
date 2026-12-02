@@ -179,7 +179,7 @@
             cursor: not-allowed;
         }
 
-        /* 第 4、5 關：紙本學習單同款色彩提示框（藍框全部 / 紅框拿走 / 黃底剩下） */
+        /* 紙本學習單同款色彩提示框（藍框全部 / 紅框拿走 / 黃底剩下） */
         .slot-blue-hint {
             border-color: #2563EB !important;
             background-color: #EFF6FF !important;
@@ -194,6 +194,31 @@
             border-color: #EAB308 !important;
             background-color: #FEF9C3 !important;
             border-width: 5px !important;
+        }
+
+        /* 第 6 關：看到「➖ 幾」符號動作連動脈衝框 */
+        @keyframes pulseBlueSlotL6 {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.25); transform: scale(1); }
+            50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.55); transform: scale(1.06); }
+        }
+        .slot-l6-blue-pulse {
+            border: 5px dashed #2563EB !important;
+            background-color: #DBEAFE !important;
+            color: #1E3A8A !important;
+            animation: pulseBlueSlotL6 1.1s infinite;
+            z-index: 12;
+        }
+
+        @keyframes pulseRedMinusL6 {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 0 9px rgba(220, 38, 38, 0.65); transform: scale(1.08); }
+        }
+        .slot-l6-red-pulse {
+            border: 5px dashed #DC2626 !important;
+            background-color: #FEE2E2 !important;
+            color: #991B1B !important;
+            animation: pulseRedMinusL6 1s infinite;
+            z-index: 12;
         }
 
         /* 第 4、5 關：獨立圓角卡片＋寬敞間距，防止圖示與紅叉叉/藍框重疊 */
@@ -248,45 +273,6 @@
             animation: shake 0.3s ease-in-out;
             border-color: #EF4444 !important;
             background-color: #FEE2E2 !important;
-        }
-
-        /* ==================== 三色操作板積木樣式 ==================== */
-        .board-block {
-            border-radius: 8px;
-            box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.16), 2px 3px 5px rgba(0, 0, 0, 0.22);
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.15s, box-shadow 0.15s;
-            flex-shrink: 0;
-        }
-        .board-block::before {
-            content: '';
-            position: absolute;
-            top: -16%;
-            left: 22%;
-            width: 56%;
-            height: 16%;
-            border-radius: 3px 3px 0 0;
-            background: inherit;
-            border: inherit;
-            border-bottom: none;
-        }
-        .block-yellow {
-            background-color: #FACC15;
-            border: 2px solid #CA8A04;
-        }
-        .block-movable {
-            cursor: pointer;
-            animation: pulseBlock 1.2s infinite;
-        }
-        .block-movable:active {
-            transform: scale(0.9);
-        }
-        @keyframes pulseBlock {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6), inset -2px -2px 5px rgba(0, 0, 0, 0.16); }
-            50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0), inset -2px -2px 5px rgba(0, 0, 0, 0.16); }
         }
 
         .emoji-pop {
@@ -495,33 +481,22 @@
                 ⭐ 收集滿 <span id="clear-star-num">5</span> 顆星星囉！請舉手跟老師說：
             </div>
 
-            <!-- 附圖同款高舉右手可愛人物向量插畫 -->
+            <!-- 高舉右手可愛人物向量插畫 -->
             <div class="mb-4">
                 <svg viewBox="0 0 180 180" class="w-36 h-36 sm:w-44 sm:h-44 overflow-visible">
-                    <!-- 淺黃色圓形光暈底 -->
                     <circle cx="90" cy="94" r="66" fill="#FEF3C7" />
-                    <!-- 藍色上衣身體 -->
                     <path d="M52 152 C52 126, 128 126, 128 152 Z" fill="#38BDF8" />
-                    <!-- 彎曲左手臂 -->
                     <path d="M56 146 Q42 132 54 114" fill="none" stroke="#FDBA74" stroke-width="15" stroke-linecap="round" />
-                    <!-- 高舉的右手臂 -->
                     <path d="M108 118 Q126 98 124 44" fill="none" stroke="#FDBA74" stroke-width="16" stroke-linecap="round" />
-                    <!-- 右手小拳頭 -->
                     <circle cx="124" cy="38" r="12" fill="#FDBA74" />
-                    <!-- 閃亮星星裝飾 -->
                     <path d="M144 36 L147 43 L154 46 L147 49 L144 56 L141 49 L134 46 L141 43 Z" fill="#F59E0B" />
                     <path d="M156 26 L157.5 30 L161.5 31.5 L157.5 33 L156 37 L154.5 33 L150.5 31.5 L154.5 30 Z" fill="#F59E0B" />
-                    <!-- 圓圓臉蛋 -->
                     <circle cx="88" cy="86" r="32" fill="#FED7AA" />
-                    <!-- 黑色瀏海頭髮 -->
                     <path d="M56 84 C56 54, 120 54, 120 84 C108 72, 68 72, 56 84 Z" fill="#1E293B" />
-                    <!-- 彎彎笑眼 -->
                     <path d="M71 84 Q76 78 81 84" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
                     <path d="M95 84 Q100 78 105 84" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
-                    <!-- 粉紅腮紅 -->
                     <circle cx="67" cy="93" r="5" fill="#FDA4AF" opacity="0.7" />
                     <circle cx="109" cy="93" r="5" fill="#FDA4AF" opacity="0.7" />
-                    <!-- 開心大笑嘴巴 -->
                     <path d="M78 96 Q88 110 98 96 Z" fill="#EF4444" />
                 </svg>
             </div>
@@ -613,7 +588,7 @@
     <div id="modal-records" class="fixed inset-0 bg-black/60 z-[80] hidden flex-col justify-center items-center backdrop-blur-sm p-4">
         <div class="bg-white p-6 rounded-3xl w-full max-w-lg border-4 border-sky-300 shadow-2xl max-h-[85dvh] flex flex-col">
             <h2 class="text-2xl font-black text-center mb-1 text-slate-800">📊 學生闖關觀察紀錄</h2>
-            <p class="text-xs sm:text-sm text-slate-500 text-center font-bold mb-3">自動記錄每次過關表現，方便追蹤提示褪除進度</p>
+            <p class="text-xs sm:text-sm text-slate-500 text-center font-bold mb-3">自動記錄每題作答表現，方便追蹤提示褪除進度</p>
             <div id="copy-notion-toast" class="hidden bg-emerald-100 border-2 border-emerald-400 text-emerald-900 text-sm font-black text-center py-2 px-3 rounded-xl mb-3">
                 ✅ 已複製成 Notion 表格格式！直接到 Notion 按貼上（Ctrl+V / Cmd+V）即可！
             </div>
@@ -719,7 +694,7 @@
         let currentPromptText = '';
         let currentItemObj = { icon: '🍎', unit: '顆', name: '蘋果' };
 
-        // 物品＋量詞對應表（專供第 4、5 關彩色量詞句型引導條）
+        // 物品＋量詞對應表（全關卡彩色量詞句型引導條）
         const ITEM_CATALOG = [
             { icon: '🍎', unit: '顆', name: '蘋果' },
             { icon: '🧱', unit: '塊', name: '積木' },
@@ -731,7 +706,7 @@
             { icon: '⭐', unit: '顆', name: '星星' }
         ];
 
-        // 第 1 關兩步驟手動操作狀態（step1: 從左上黃區拿全部放進十格板 -> step2: 從十格板拿走放進右上藍區）
+        // 第 1 關兩步驟手動操作狀態
         let l1Phase = 1;
         let l1PlacedCount = 0;
         let l1MovedCount = 0;
@@ -821,30 +796,24 @@
 
         function buildLevelQuestions(lvl) {
             let pool = [];
-            // 第 6 關用雙手（最多 10 根手指），其餘依設定上限出題
             const effectiveMax = (lvl === 6) ? Math.min(10, globalMaxMinuend) : globalMaxMinuend;
 
             for (let a = 1; a <= effectiveMax; a++) {
                 for (let b = 0; b <= a; b++) {
                     const diff = a - b;
                     if (lvl === 1) {
-                        // 第 1 關：依設定範圍（預設 10 以內），不含 0，自己兩步驟操作十格板
                         if (b >= 1 && diff >= 1) pool.push([a, b]);
                     } else if (lvl === 2 || lvl === 3 || lvl === 4) {
-                        // 第 2、3、4 關：一般減法，嚴格不含 0（既不減 0、也不減光）
                         if (b >= 1 && diff >= 1) pool.push([a, b]);
                     } else if (lvl === 5) {
-                        // 第 5 關：遇見 0（減 0 或全部拿走剩 0），若開啟混練則納入一般減法
                         if (level5MixNormal) {
                             pool.push([a, b]);
                         } else if (b === 0 || diff === 0) {
                             pool.push([a, b]);
                         }
                     } else if (lvl === 6) {
-                        // 第 6 關：雙手模擬器（10 以內一般減法）
                         if (b >= 1 && diff >= 1) pool.push([a, b]);
                     } else if (lvl === 7) {
-                        // 第 7 關：純手指心算綜合挑戰（全範圍）
                         pool.push([a, b]);
                     }
                 }
@@ -856,7 +825,6 @@
                 const j = Math.floor(Math.random() * (i + 1));
                 [pool[i], pool[j]] = [pool[j], pool[i]];
             }
-            // 若題庫數量少於目標題數，安全補齊避免溢位
             const selected = [];
             for (let k = 0; k < targetQCount; k++) {
                 selected.push(pool[k % pool.length]);
@@ -887,7 +855,6 @@
 
             inputs = ['', '', '', '', ''];
 
-            // 依關卡設定算式鷹架
             if (curLvl === 1) {
                 inputs = [String(minuend), '-', String(subtrahend), '=', ''];
             } else if (curLvl === 2 || curLvl === 3) {
@@ -895,7 +862,6 @@
             } else if (curLvl === 6) {
                 inputs = [String(minuend), '-', String(subtrahend), '=', ''];
             } else {
-                // 第 4、5、7 關：全部 5 格皆由學生自主填寫
                 inputs = ['', '', '', '', ''];
             }
 
@@ -921,7 +887,6 @@
             }
             renderSlots();
 
-            // 語音報讀題目（全關卡統一搭配量詞句型報讀）
             if (curLvl === 1) {
                 currentPromptText = `全部有 ${minuend} ${currentItemObj.unit}${currentItemObj.name}，拿走 ${subtrahend} ${currentItemObj.unit}，剩下幾${currentItemObj.unit}？請先從左上方黃色區，點出 ${minuend} ${currentItemObj.unit}放進綠色格子！`;
             } else if (curLvl === 2 || curLvl === 3) {
@@ -929,7 +894,7 @@
             } else if (curLvl === 4 || curLvl === 5 || curLvl === 7) {
                 currentPromptText = `全部有 ${minuend} ${currentItemObj.unit}${currentItemObj.name}，拿走 ${subtrahend} ${currentItemObj.unit}，剩下幾${currentItemObj.unit}？`;
             } else if (curLvl === 6) {
-                currentPromptText = `全部有 ${minuend} ${currentItemObj.unit}${currentItemObj.name}，拿走 ${subtrahend} ${currentItemObj.unit}，剩下幾${currentItemObj.unit}？先比出 ${minuend} 根手指頭，再拿走 ${subtrahend} 根`;
+                currentPromptText = `全部有 ${minuend} ${currentItemObj.unit}${currentItemObj.name}，拿走 ${subtrahend} ${currentItemObj.unit}，剩下幾${currentItemObj.unit}？先比出 ${minuend} 根手指頭，再看到減號 ${subtrahend}，讓 ${subtrahend} 根手指頭躺平折下來！`;
             }
             speak(currentPromptText);
         }
@@ -983,7 +948,6 @@
             `;
 
             if (curLvl === 1) {
-                // 【第 1 關：十格陣三區操作板 ＋ 彩色量詞句型引導條】
                 const yellowRemain = minuend - l1PlacedCount;
                 let yellowHtml = '';
                 for (let i = 0; i < yellowRemain; i++) {
@@ -1024,17 +988,13 @@
 
                 wrapper.innerHTML = `
                     <div class="w-full max-w-3xl h-full bg-white rounded-[1.8rem] border-[4px] border-slate-800 shadow-xl flex flex-col overflow-hidden">
-                        <!-- 頂部彩色量詞句型引導條 -->
                         <div class="px-3 py-1.5 bg-white border-b-2 border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
                             ${sentenceBarHtml}
                             <span class="${badgeClass} text-xs sm:text-sm font-black px-2.5 py-1 rounded-full shrink-0">
                                 ${badgeText}
                             </span>
                         </div>
-
-                        <!-- 中間左右兩區：左上黃區 + 右上藍區 -->
                         <div class="flex-1 flex border-b-2 border-slate-800 min-h-0">
-                            <!-- 左上黃區 -->
                             <div class="flex-1 bg-amber-200/85 ${l1Phase === 1 ? 'ring-4 ring-inset ring-rose-500' : ''} border-r-2 border-slate-800 p-1.5 flex flex-col justify-between items-center overflow-hidden">
                                 <span class="bg-amber-400 text-amber-950 text-xs sm:text-sm font-black px-3 py-0.5 rounded-full shadow-sm shrink-0">
                                     點一點拿 ${minuend} ${currentItemObj.unit}下來
@@ -1044,8 +1004,6 @@
                                 </div>
                                 <span class="text-sky-600 text-base sm:text-lg leading-none shrink-0">⬇️</span>
                             </div>
-
-                            <!-- 右上藍區（拿走區） -->
                             <div class="flex-1 bg-sky-200/85 ${l1Phase === 2 ? 'ring-4 ring-inset ring-sky-600' : ''} p-1.5 flex flex-col justify-between items-center overflow-hidden">
                                 <span class="bg-sky-400 text-sky-950 text-xs sm:text-sm font-black px-3 py-0.5 rounded-full shadow-sm shrink-0">
                                     拿走區 (${subtrahend} ${currentItemObj.unit})
@@ -1056,15 +1014,12 @@
                                 <span class="text-sky-600 text-base sm:text-lg leading-none shrink-0">⬆️</span>
                             </div>
                         </div>
-
-                        <!-- 下方綠色十格陣操作區 -->
                         <div class="bg-emerald-100/90 p-2 flex flex-col justify-center items-center shrink-0">
                             ${gridHtml}
                         </div>
                     </div>
                 `;
             } else if (curLvl === 2) {
-                // 【第 2 關：十格陣操作板動畫＋列式 ＋ 彩色量詞句型引導條】
                 const greenCount = stageActionTriggered ? difference : minuend;
                 const blueCount = stageActionTriggered ? subtrahend : 0;
 
@@ -1082,15 +1037,12 @@
 
                 wrapper.innerHTML = `
                     <div class="w-full max-w-3xl h-full bg-white rounded-[1.8rem] border-[4px] border-slate-800 shadow-xl flex flex-col overflow-hidden">
-                        <!-- 頂部彩色量詞句型引導條 -->
                         <div class="px-3 py-1.5 bg-white border-b-2 border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
                             ${sentenceBarHtml}
                             <span class="bg-amber-50 text-amber-800 border-2 border-amber-400 text-xs sm:text-sm font-black px-2.5 py-1 rounded-full shrink-0">
                                 ${stageActionTriggered ? `✨ 已拿走！看綠色格子剩幾${currentItemObj.unit}` : `先填全部有幾${currentItemObj.unit}`}
                             </span>
                         </div>
-
-                        <!-- 中間左右兩區 -->
                         <div class="flex-1 flex border-b-2 border-slate-800 min-h-0">
                             <div class="flex-1 bg-amber-200/85 border-r-2 border-slate-800 p-1.5 flex flex-col justify-center items-center gap-1.5">
                                 <span class="bg-amber-400 text-amber-950 text-xs sm:text-sm font-black px-3 py-0.5 rounded-full shadow-sm">
@@ -1098,7 +1050,6 @@
                                 </span>
                                 <span class="text-sky-600 text-lg sm:text-xl leading-none">⬇️</span>
                             </div>
-
                             <div class="flex-1 bg-sky-200/85 p-1.5 flex flex-col justify-between items-center overflow-hidden">
                                 <span class="bg-sky-400 text-sky-950 text-xs sm:text-sm font-black px-3 py-0.5 rounded-full shadow-sm shrink-0">
                                     拿走區 (${subtrahend} ${currentItemObj.unit})
@@ -1109,15 +1060,12 @@
                                 <span class="text-sky-600 text-base sm:text-lg leading-none shrink-0">⬆️</span>
                             </div>
                         </div>
-
-                        <!-- 下方綠色十格陣 -->
                         <div class="bg-emerald-100/90 p-2 flex flex-col justify-center items-center shrink-0">
                             ${gridHtml}
                         </div>
                     </div>
                 `;
             } else if (curLvl === 3) {
-                // 【第 3 關：紅叉叉兩段式動畫 ＋ 彩色量詞句型引導條】
                 const esz = getEmojiSize(minuend);
                 let itemsHtml = '';
                 for (let i = 0; i < minuend; i++) {
@@ -1149,7 +1097,6 @@
                     </div>
                 `;
             } else if (curLvl === 4 || curLvl === 5) {
-                // 【第 4 關 & 第 5 關：彩色量詞句型引導條 ＋ 聽句型自己畫紅叉叉 ＋ 分步聚光燈】
                 const esz = getEmojiSize(minuend);
                 let itemsHtml = '';
                 for (let i = 0; i < minuend; i++) {
@@ -1169,10 +1116,7 @@
 
                 wrapper.innerHTML = `
                     <div class="w-full max-w-3xl h-full bg-white/95 rounded-[2rem] border-4 border-white shadow-xl flex flex-col justify-between p-2.5 sm:p-4 relative overflow-hidden">
-                        <!-- 彩色量詞句型引導條（藍＝全部 / 紅＝拿走 / 黃＝剩下） -->
                         ${sentenceBarHtml}
-
-                        <!-- 互動操作進度提示 -->
                         <div class="flex items-center justify-between gap-2 my-1 px-1 shrink-0">
                             <span id="l45-action-badge" class="bg-blue-100 text-blue-900 border-2 border-blue-400 text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full truncate">
                                 🔵 先數藍框裡「全部」有幾個（已畫叉 ${userCrossedIndices.length}/${subtrahend}）
@@ -1181,8 +1125,6 @@
                                 🟡 黃底＝剩下
                             </span>
                         </div>
-
-                        <!-- 藍色粗框大外框 -->
                         <div id="l45-blue-frame" class="flex-1 w-full rounded-2xl border-[5px] ${colorHintEnabled ? 'border-blue-500 bg-blue-100/80' : 'border-slate-300 bg-slate-50'} transition-colors duration-300 p-2 sm:p-3 flex flex-wrap justify-center content-center items-center gap-2 sm:gap-3 overflow-hidden">
                             ${itemsHtml}
                         </div>
@@ -1190,24 +1132,29 @@
                 `;
                 updateSpotlightL45();
             } else if (curLvl === 6) {
-                // 【第 6 關：🖐️ 高擬真 SVG 手掌＋真實折手指小幫手 ＋ 彩色量詞句型引導條】
+                // 【第 6 關：🖐️ 高擬真 SVG 手掌＋「分步示範（①比出全部 / ②拿走折下）」視覺與語音連動鷹架】
                 wrapper.innerHTML = `
                     <div class="w-full max-w-2xl h-full bg-white/95 rounded-[2rem] border-4 border-amber-400 shadow-xl flex flex-col justify-between p-2 sm:p-3 overflow-hidden">
                         ${sentenceBarHtml}
-                        <div class="flex items-center justify-between gap-2 shrink-0 my-1">
-                            <span id="l6-step-badge" class="bg-amber-100 text-amber-950 border-2 border-amber-400 font-black px-2.5 py-0.5 rounded-xl text-xs sm:text-sm truncate">
-                                步驟1：點手指伸出 ${minuend} 根 (0/${minuend})
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 shrink-0 my-1">
+                            <span id="l6-step-badge" class="bg-blue-100 text-blue-950 border-2 border-blue-400 font-black px-2.5 py-1 rounded-xl text-xs sm:text-sm truncate">
+                                🔵 步驟1：先比出 ${minuend} 根手指頭 (0/${minuend})
                             </span>
-                            <button onclick="playFingerDemo()" id="btn-finger-demo" class="jelly-btn btn-pink px-3 py-0.5 text-xs sm:text-sm font-black flex items-center gap-1 shrink-0">
-                                <span>▶️</span><span>示範動畫</span>
-                            </button>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="playFingerDemoStep1()" id="btn-finger-demo-1" class="jelly-btn btn-blue px-2.5 py-0.5 text-xs sm:text-sm font-black flex items-center gap-1 shrink-0">
+                                    <span>▶️</span><span>① 示範：比出全部（${minuend}根）</span>
+                                </button>
+                                <button onclick="playFingerDemoStep2()" id="btn-finger-demo-2" class="jelly-btn btn-pink px-2.5 py-0.5 text-xs sm:text-sm font-black flex items-center gap-1 shrink-0">
+                                    <span>▶️</span><span>② 示範：拿走折下（${subtrahend}根）</span>
+                                </button>
+                            </div>
                         </div>
 
                         <!-- 高擬真左右雙手 SVG 容器 -->
                         <div class="flex-1 flex items-center justify-center gap-3 sm:gap-8 px-1 min-h-0">
                             <!-- 左手掌 SVG -->
                             <div class="flex-1 max-w-[240px] h-full flex flex-col items-center justify-center min-h-0">
-                                <svg id="svg-left-hand" viewBox="0 0 240 245" class="w-full h-full max-h-[185px] overflow-visible select-none">
+                                <svg id="svg-left-hand" viewBox="0 0 240 245" class="w-full h-full max-h-[180px] overflow-visible select-none">
                                     <path d="M90 198 L90 236 Q130 242 170 236 L170 198 Z" fill="#FDBA74" stroke="#9A3412" stroke-width="3.5" stroke-linejoin="round" />
                                     <path d="M74 134 C66 155, 76 196, 94 202 L166 202 C186 194, 194 156, 190 122 C188 106, 174 102, 164 104 L96 106 C84 108, 78 120, 74 134 Z"
                                           fill="#FED7AA" stroke="#9A3412" stroke-width="3.5" stroke-linejoin="round" />
@@ -1220,7 +1167,7 @@
 
                             <!-- 右手掌 SVG -->
                             <div class="flex-1 max-w-[240px] h-full flex flex-col items-center justify-center min-h-0">
-                                <svg id="svg-right-hand" viewBox="0 0 240 245" class="w-full h-full max-h-[185px] overflow-visible select-none">
+                                <svg id="svg-right-hand" viewBox="0 0 240 245" class="w-full h-full max-h-[180px] overflow-visible select-none">
                                     <path d="M70 198 L70 236 Q110 242 150 236 L150 198 Z" fill="#FDBA74" stroke="#9A3412" stroke-width="3.5" stroke-linejoin="round" />
                                     <path d="M166 134 C174 155, 164 196, 146 202 L74 202 C54 194, 46 156, 50 122 C52 106, 66 102, 76 104 L144 106 C156 108, 162 120, 166 134 Z"
                                           fill="#FED7AA" stroke="#9A3412" stroke-width="3.5" stroke-linejoin="round" />
@@ -1235,7 +1182,7 @@
                 `;
                 updateFingerVisuals();
             } else {
-                // 【第 7 關：無圖片！純手指心算終極挑戰（同步使用同款彩色量詞句型引導條）】
+                // 【第 7 關：無圖片！純手指心算終極挑戰】
                 wrapper.innerHTML = `
                     <div class="w-full max-w-3xl h-full bg-gradient-to-br from-amber-50 to-sky-50 rounded-[2rem] border-4 border-amber-300 shadow-xl flex flex-col justify-center items-center p-4 sm:p-6 gap-4 text-center">
                         <div class="text-5xl sm:text-6xl">🖐️✨</div>
@@ -1247,7 +1194,7 @@
                             <span>，剩下</span>
                             <span id="sentence-remain-pill" class="bg-yellow-100 text-yellow-900 border-2 border-yellow-500 px-3 py-1 rounded-xl">${remVal}</span>
                         </div>
-                        <p class="text-sm sm:text-lg font-bold text-slate-600">伸出自己的手指頭數數看，寫出完整算式吧！</p>
+                        <p class="text-sm sm:text-lg font-bold text-slate-600">看到減號（－），讓手指頭躺平折下來，寫出完整算式吧！</p>
                     </div>
                 `;
             }
@@ -1257,7 +1204,6 @@
         function toggleUserCross(idx) {
             if (curLvl !== 4 && curLvl !== 5) return;
 
-            // 如果已經畫過紅叉，允許點一下取消（方便修正）
             const existingPos = userCrossedIndices.indexOf(idx);
             if (existingPos !== -1) {
                 playSnd('click');
@@ -1266,7 +1212,6 @@
                 return;
             }
 
-            // 如果目標拿走數量是 0（減 0 題型）
             if (subtrahend === 0) {
                 playSnd('err');
                 l45WrongClicks++;
@@ -1274,7 +1219,6 @@
                 return;
             }
 
-            // 防多畫煞車保護：已畫滿拿走數量時自動擋下
             if (userCrossedIndices.length >= subtrahend) {
                 playSnd('err');
                 l45WrongClicks++;
@@ -1288,7 +1232,6 @@
 
             if (countNow === subtrahend) {
                 speak(`${countNow}，停！拿走 ${subtrahend} ${currentItemObj.unit}了！`);
-                // 若前面「全部」與「-」已填好，自動把游標帶到第 3 格（拿走）
                 if (inputs[0] === String(minuend) && inputs[1] === '-' && inputs[2] === '') {
                     curSlot = 2;
                 }
@@ -1300,7 +1243,7 @@
             renderSlots();
         }
 
-        // 第 4、5 關：分步視覺聚光燈（填全部時整片藍底無黃光；畫完叉且游標到最後一格時才亮出剩餘黃底）
+        // 第 4、5 關：分步視覺聚光燈
         function updateSpotlightL45() {
             if (curLvl !== 4 && curLvl !== 5) return;
             const frame = document.getElementById('l45-blue-frame');
@@ -1353,15 +1296,13 @@
             }
         }
 
-        // ==================== 第 6 關：高擬真 SVG 手掌模擬器（手動點擊 + 自動示範動畫） ====================
+        // ==================== 第 6 關：高擬真 SVG 手掌模擬器（手動點擊 + 看到減號手指躺平連動） ====================
         const HAND_FINGER_SPECS = [
-            // 左手 0~4：1大拇指, 2食指, 3中指, 4無名指, 5小指
             { hand: 'left',  num: '1', isThumb: true,  cx: 60,  baseY: 146, len: 54, w: 23, angle: -38, foldY: 148, foldH: 34 },
             { hand: 'left',  num: '2', isThumb: false, cx: 95,  baseY: 112, len: 76, w: 21, angle: -5,  foldY: 112, foldH: 44 },
             { hand: 'left',  num: '3', isThumb: false, cx: 121, baseY: 108, len: 86, w: 22, angle: 0,   foldY: 108, foldH: 48 },
             { hand: 'left',  num: '4', isThumb: false, cx: 148, baseY: 110, len: 78, w: 21, angle: 4,   foldY: 110, foldH: 44 },
             { hand: 'left',  num: '5', isThumb: false, cx: 173, baseY: 118, len: 62, w: 19, angle: 9,   foldY: 116, foldH: 38 },
-            // 右手 5~9：6小指, 7無名指, 8中指, 9食指, 10大拇指
             { hand: 'right', num: '6',  isThumb: false, cx: 67,  baseY: 118, len: 62, w: 19, angle: -9, foldY: 116, foldH: 38 },
             { hand: 'right', num: '7',  isThumb: false, cx: 92,  baseY: 110, len: 78, w: 21, angle: -4, foldY: 110, foldH: 44 },
             { hand: 'right', num: '8',  isThumb: false, cx: 119, baseY: 108, len: 86, w: 22, angle: 0,  foldY: 108, foldH: 48 },
@@ -1375,7 +1316,6 @@
             const r = spec.w / 2;
 
             if (state === 1) {
-                // 【狀態 1：完整伸直亮起（暖肉黃色＋指甲＋指節紋）】
                 const topY = spec.baseY - spec.len;
                 const nailW = spec.w * 0.54;
                 const nailH = 10;
@@ -1393,7 +1333,6 @@
                     </g>
                 `;
             } else if (state === 2) {
-                // 【狀態 2：真實折進手心（向下彎折覆蓋在手掌上＋小紅叉）】
                 const foldAngle = spec.isThumb ? (spec.hand === 'left' ? 42 : -42) : 0;
                 const yPos = spec.isThumb ? spec.foldY - 10 : spec.foldY - 6;
                 return `
@@ -1409,7 +1348,6 @@
                     </g>
                 `;
             } else {
-                // 【狀態 0：一開始握拳狀態】
                 const fistAngle = spec.isThumb ? (spec.hand === 'left' ? 28 : -28) : 0;
                 const yPos = spec.isThumb ? spec.foldY - 12 : spec.foldY - 12;
                 return `
@@ -1449,17 +1387,17 @@
             if (!badge) return;
 
             if (l6Stage === 'extend') {
-                badge.className = 'bg-amber-100 text-amber-950 border-2 border-amber-400 font-black px-2.5 py-1 rounded-xl text-xs sm:text-sm truncate';
-                badge.textContent = `步驟1：點手指伸出 ${minuend} 根 (${l6ExtendedCount}/${minuend})`;
-                if (hint) hint.textContent = `🖐️ 先跟著自己的手，點螢幕比出 ${minuend} 根手指頭（也可直接填答案）`;
+                badge.className = 'bg-blue-100 text-blue-950 border-2 border-blue-400 font-black px-2.5 py-1 rounded-xl text-xs sm:text-sm truncate';
+                badge.textContent = `🔵 步驟1：先比出 ${minuend} 根手指頭 (${l6ExtendedCount}/${minuend})`;
+                if (hint) hint.textContent = `🖐️ 看藍色格子【 ${minuend} 】：先比出 ${minuend} 根手指頭！`;
             } else if (l6Stage === 'fold') {
-                badge.className = 'bg-rose-100 text-rose-900 border-2 border-rose-500 font-black px-2.5 py-1 rounded-xl text-xs sm:text-sm truncate';
-                badge.textContent = `步驟2：拿走 ${subtrahend} 根！點手指折進掌心 (${l6FoldedCount}/${subtrahend})`;
-                if (hint) hint.textContent = `👇 邊點手指折下來邊喊：「1、2...停！」（拿走 ${subtrahend} 根）`;
+                badge.className = 'bg-rose-100 text-rose-950 border-2 border-rose-500 font-black px-2.5 py-1 rounded-xl text-xs sm:text-sm truncate shadow-sm';
+                badge.textContent = `🔴 看到【 ➖ ${subtrahend} 】➔ 讓 ${subtrahend} 根手指頭躺平折下來！ (${l6FoldedCount}/${subtrahend})`;
+                if (hint) hint.textContent = `👇 看到減號（－），手指躺平！折下 ${subtrahend} 根（${l6FoldedCount}/${subtrahend}）`;
             } else {
                 badge.className = 'bg-emerald-100 text-emerald-900 border-2 border-emerald-500 font-black px-2.5 py-1 rounded-xl text-xs sm:text-sm truncate';
                 badge.textContent = `✨ 數數看還剩幾根伸直的手指頭！`;
-                if (hint) hint.textContent = `🎉 剩下 ${difference} 根伸直的手指頭，把答案填進最後一格！`;
+                if (hint) hint.textContent = `🟡 剩下 ${difference} 根伸直的手指頭，把答案填進黃色格子！`;
             }
         }
 
@@ -1478,15 +1416,20 @@
 
                 if (l6ExtendedCount >= minuend) {
                     l6Stage = 'fold';
-                    speak(`${l6ExtendedCount} 根！現在拿走 ${subtrahend} 根，點手指折下來！`);
+                    if (isFromDemo) {
+                        speak(`${l6ExtendedCount} 根！現在換你比比看！`);
+                    } else {
+                        speak(`${l6ExtendedCount} 根！現在看到減號 ${subtrahend}，讓 ${subtrahend} 根手指頭躺平折下來！`);
+                    }
                 } else {
                     speak(`${l6ExtendedCount}`);
                 }
                 updateFingerVisuals();
+                renderSlots();
             } else if (l6Stage === 'fold') {
                 if (fingerStates[idx] !== 1) {
                     playSnd('err');
-                    speak('要點亮起來伸直的手指頭折下來喔！');
+                    speak('要點亮起來伸直的手指頭躺平折下來喔！');
                     return;
                 }
                 playSnd('pop');
@@ -1500,13 +1443,14 @@
                     speak(`${l6FoldedCount}`);
                 }
                 updateFingerVisuals();
+                renderSlots();
             } else {
                 playSnd('click');
                 speak(`還剩下 ${difference} 根伸直的手指頭，請填答案！`);
             }
         }
 
-        function playFingerDemo() {
+        function playFingerDemoStep1() {
             if (curLvl !== 6) return;
             clearDemoTimers();
             playSnd('click');
@@ -1516,30 +1460,49 @@
             l6ExtendedCount = 0;
             l6FoldedCount = 0;
             updateFingerVisuals();
+            renderSlots();
 
-            speak(`看老師示範！先比出 ${minuend} 根手指頭`);
-            let delay = 700;
+            speak(`第一步！先比出 ${minuend} 根手指頭`);
+            let delay = 750;
 
             for (let i = 0; i < minuend; i++) {
                 const idx = i;
                 demoTimers.push(setTimeout(() => {
                     tapFinger(idx, true);
                 }, delay));
-                delay += 550;
+                delay += 600;
             }
+        }
 
-            delay += 500;
+        function playFingerDemoStep2() {
+            if (curLvl !== 6) return;
+            clearDemoTimers();
+            playSnd('click');
+
+            // 先確保雙手已比出「全部」X 根，並準備進入折下減數階段
+            fingerStates = Array(10).fill(0);
+            for (let i = 0; i < minuend; i++) {
+                fingerStates[i] = 1;
+            }
+            l6Stage = 'fold';
+            l6ExtendedCount = minuend;
+            l6FoldedCount = 0;
+            updateFingerVisuals();
+            renderSlots();
+
+            speak(`第二步！看到減號 ${subtrahend}，讓 ${subtrahend} 根手指頭躺平折下來！`);
+            let delay = 900;
 
             for (let k = 0; k < subtrahend; k++) {
                 const foldIdx = minuend - 1 - k;
                 demoTimers.push(setTimeout(() => {
                     tapFinger(foldIdx, true);
                 }, delay));
-                delay += 650;
+                delay += 700;
             }
         }
 
-        // 第 1 關兩步驟手動操作：步驟1 從左上黃區點下來放進綠色十格板
+        // 第 1 關兩步驟手動操作
         function tapL1Step1() {
             if (curLvl !== 1 || l1Phase !== 1) return;
             playSnd('pop');
@@ -1554,7 +1517,6 @@
             renderSlots();
         }
 
-        // 第 1 關兩步驟手動操作：步驟2 從綠色十格板拿走放進右上藍色區
         function tapL1Step2() {
             if (curLvl !== 1 || l1Phase !== 2 || l1MovedCount >= subtrahend) return;
             playSnd('pop');
@@ -1576,7 +1538,6 @@
             for (let i = 0; i < targetQCount; i++) stars += (i < qDone) ? '⭐' : '☆';
             document.getElementById('star-progress').textContent = stars;
 
-            // 控制算式格下方標籤顯示（第 1~3 關保持簡潔算式框，第 4~6 關顯示全部/拿走/剩下標籤，第 7 關純心算褪除標籤）
             const showLabels = (curLvl >= 4 && curLvl <= 6);
             ['lbl-s0', 'lbl-s2', 'lbl-s4'].forEach(id => {
                 const lbl = document.getElementById(id);
@@ -1586,12 +1547,30 @@
             for (let i = 0; i < 5; i++) {
                 const el = document.getElementById(`s${i}`);
                 el.textContent = inputs[i];
-                el.classList.remove('slot-focused', 'animate-shake', 'slot-blue-hint', 'slot-red-hint', 'slot-yellow-hint', 'border-orange-500', 'bg-orange-50', 'border-sky-500', 'bg-sky-50', 'border-emerald-500', 'bg-emerald-50');
+                el.classList.remove(
+                    'slot-focused',
+                    'animate-shake',
+                    'slot-blue-hint',
+                    'slot-red-hint',
+                    'slot-yellow-hint',
+                    'slot-l6-blue-pulse',
+                    'slot-l6-red-pulse'
+                );
 
-                // 全關卡統一視覺顏色：【全部】格子用藍色、【剩餘】格子用黃色
+                // 全關卡統一視覺顏色：【全部】藍色、【拿走】紅色、【剩餘】黃色
                 if (i === 0) el.classList.add('slot-blue-hint');
                 if (i === 2) el.classList.add('slot-red-hint');
                 if (i === 4) el.classList.add('slot-yellow-hint');
+            }
+
+            // 第 6 關：依據折手指步驟，同步脈衝高亮下方算式的「全部」或「➖ 減數」
+            if (curLvl === 6) {
+                if (l6Stage === 'extend') {
+                    document.getElementById('s0').classList.add('slot-l6-blue-pulse');
+                } else if (l6Stage === 'fold') {
+                    document.getElementById('s1').classList.add('slot-l6-red-pulse');
+                    document.getElementById('s2').classList.add('slot-l6-red-pulse');
+                }
             }
 
             const focusedEl = document.getElementById(`s${curSlot}`);
@@ -1599,7 +1578,6 @@
                 focusedEl.classList.add('slot-focused');
             }
 
-            // 同步更新第 4、5 關分步視覺聚光燈與全關卡句型膠囊
             if (curLvl === 4 || curLvl === 5) {
                 updateSpotlightL45();
             }
@@ -1631,14 +1609,14 @@
                 else if (curSlot === 3) hint.textContent = '🟰 第4格（圓形）：請點藍色的等號（🟰）';
                 else if (curSlot === 4) hint.textContent = '🟡 第5格：數一數黃色亮起來的（剩下）有幾個？';
             } else if (curLvl === 7) {
-                hint.textContent = '🖐️ 看彩色句型提示，用自己的手指頭數出完整算式！';
+                hint.textContent = '🖐️ 看到減號（－），讓手指頭躺平折下來，寫出完整算式！';
             } else {
                 const slotNames = [
-                    '👀 先數一數「全部」有幾個，填進第一個方框！',
+                    '👀 先數一數「全部」有幾個，填進第一個藍色方框！',
                     '第2格（圓形）：請點粉紅色的減號（➖）',
-                    '👉 數一數「拿走區」有幾個，填進第二個方框！',
+                    '👉 數一數「拿走區」有幾個，填進紅色方框！',
                     '第4格（圓形）：請點藍色的等號（🟰）',
-                    '🔢 數一數綠色格子裡還「剩下」幾個？'
+                    '🔢 數一數綠色格子裡還「剩下」幾個，填進黃色方框！'
                 ];
                 hint.textContent = slotNames[curSlot] || '請填寫算式';
             }
@@ -1681,7 +1659,6 @@
                 return;
             }
 
-            // 第 4、5 關：若還沒畫好指定數量的紅叉叉就想填「拿走」或「剩下」，溫柔提醒先畫叉叉
             if ((curLvl === 4 || curLvl === 5) && userCrossedIndices.length < subtrahend && (curSlot === 2 || curSlot === 4)) {
                 playSnd('err');
                 speak(`先聽句型，點物品畫出 ${subtrahend} 個紅叉叉再填喔！`);
@@ -1718,7 +1695,6 @@
                     if (curSlot === 2) expected = String(subtrahend);
                     if (curSlot === 4) expected = String(difference);
 
-                    // 第 2、3 關兩段式視覺鷹架：填對「全部」後觸發動畫
                     if (curSlot === 0 && inputs[0] === expected && (curLvl === 2 || curLvl === 3) && !stageActionTriggered) {
                         stageActionTriggered = true;
                         playSnd('pop');
@@ -1878,7 +1854,6 @@
                     return;
                 }
 
-                // 產生 Notion 可直接轉成表格的 Markdown 格式（逐題紀錄）
                 const lines = [
                     `### 🎡 減法遊樂園逐題學習紀錄（角色：${charName} ${charEmoji}）`,
                     ``,
